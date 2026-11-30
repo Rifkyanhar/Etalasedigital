@@ -141,7 +141,7 @@ def publish(src, slug, dest):
     # 2) tambah kartu di blog/index.html (paling atas)
     card = f'''  <a class="post-card" href="{slug}">
     <span class="post-tag">{tag}</span>
-    <div class="post-title">{title}</div>
+    <h3 class="post-title">{title}</h3>
     <p class="post-excerpt">{desc}</p>
     <div class="post-meta"><span>📅 {tgl}</span><span>⏱ {read}</span></div>
   </a>
@@ -149,6 +149,12 @@ def publish(src, slug, dest):
     idx_path = Path("blog/index.html")
     idx = idx_path.read_text(encoding="utf-8")
     marker = '<main class="container list">\n'
+    heading = '<h2 class="list-title">Artikel terbaru</h2>'
+    if marker in idx and heading in idx:
+        # judul "Artikel terbaru" selalu di paling atas, kartu baru tepat di bawahnya
+        idx = re.sub(r"[ \t]*" + re.escape(heading) + r"\n\n?", "", idx, count=1)
+        idx = idx.replace(marker, marker + "\n  " + heading + "\n", 1)
+        marker = marker + "\n  " + heading + "\n"
     if marker not in idx:
         print("PERINGATAN: penanda <main class=\"container list\"> tidak ada di blog/index.html, kartu tidak ditambahkan")
     else:
@@ -172,6 +178,44 @@ def publish(src, slug, dest):
     sm_path.write_text(sm, encoding="utf-8")
 
     print(f"Terbit: {slug} ({tgl})")
+
+
+def repair_checklist():
+    """Perbaikan sekali jalan: file checklist terunggah dengan akhiran " (1)" sehingga tautan ke sana rusak."""
+    slug = "checklist-persiapan-sebelum-order-sistem-digital-custom.html"
+    bad_name = slug.replace(".html", " (1).html")
+    bad, good = Path("blog") / bad_name, Path("blog") / slug
+    if not bad.exists() or good.exists():
+        return
+    html = bad.read_text(encoding="utf-8").replace(bad_name, slug).replace(bad_name.replace(" ", "%20"), slug)
+    good.write_text(html, encoding="utf-8")
+    bad.unlink()
+
+    idx_path = Path("blog/index.html")
+    idx = idx_path.read_text(encoding="utf-8")
+    anchor = '  <a class="post-card" href="qris-di-resto-dan-toko-kenapa-pelanggan-menyukainya.html">'
+    if f'href="{slug}"' not in idx and anchor in idx:
+        def get(pattern):
+            m = re.search(pattern, html, re.S)
+            return m.group(1).strip() if m else ""
+        card = f'''  <a class="post-card" href="{slug}">
+    <span class="post-tag">{get(r'<span class="post-tag">(.*?)</span>')}</span>
+    <h3 class="post-title">{get(r"<h1>(.*?)</h1>")}</h3>
+    <p class="post-excerpt">{get(r'<meta name="description" content="(.*?)">')}</p>
+    <div class="post-meta"><span>📅 {get(r"📅 ([^<]*)</span>")}</span><span>⏱ {get(r"⏱ (.*?)</span>")}</span></div>
+  </a>
+
+'''
+        idx_path.write_text(idx.replace(anchor, card + anchor, 1), encoding="utf-8")
+
+    sm_path = Path("sitemap.xml")
+    sm = sm_path.read_text(encoding="utf-8")
+    if f"/blog/{slug}<" not in sm:
+        published = re.search(r'"datePublished":\s*"([^"]+)"', html)
+        lastmod = published.group(1) if published else iso
+        entry = f"  <url>\n    <loc>{SITE}/blog/{slug}</loc>\n    <lastmod>{lastmod}</lastmod>\n  </url>\n"
+        sm_path.write_text(sm.replace("</urlset>", entry + "</urlset>"), encoding="utf-8")
+    print(f"Diperbaiki: {bad_name} -> {slug}")
 
 
 def maintain_sitemap():
@@ -239,6 +283,7 @@ def check_links():
 
 
 def main():
+    repair_checklist()
     drafts = sorted(Path("drafts").glob("*.html"))
     published = False
     if not drafts:
@@ -255,6 +300,10 @@ def main():
 
     maintain_sitemap()
     check_links()
+
+    sisa = len(list(Path("drafts").glob("*.html")))
+    if sisa <= 3:
+        print(f"::warning::Sisa draft tinggal {sisa}. Siapkan artikel baru.")
 
     if drafts and not published:
         print("GAGAL: tidak ada draft yang bisa diterbitkan.")
