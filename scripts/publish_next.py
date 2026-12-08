@@ -10,6 +10,10 @@ LOGO = f"{SITE}/image/logo-nafatech.jpeg"
 FONT_HREF = ("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700"
              "&family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap")
 
+# Ahrefs Web Analytics. Kalau Ahrefs menampilkan data-key berbeda, cukup ganti di sini.
+AHREFS_KEY = "bS9xlultyCADEKO+FxLrwQ"
+AHREFS_TAG = f'<script src="https://analytics.ahrefs.com/analytics.js" data-key="{AHREFS_KEY}" async></script>'
+
 WIB = timezone(timedelta(hours=7))
 HARI = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
 BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli",
@@ -25,6 +29,27 @@ def must(pattern, text, label, filename, flags=0):
     if not m:
         raise SystemExit(f"GAGAL: bagian '{label}' tidak ditemukan di draft {filename}")
     return m.group(1)
+
+
+def add_ahrefs(html):
+    """Sisipkan script Ahrefs ke <head> kalau belum ada. Aman dijalankan berulang kali."""
+    if "analytics.ahrefs.com" in html or "</head>" not in html:
+        return html
+    return html.replace("</head>", AHREFS_TAG + "\n</head>", 1)
+
+
+def install_ahrefs_everywhere():
+    """Pasang Ahrefs di semua halaman utama (*.html) dan semua artikel blog yang belum punya."""
+    pages = sorted(Path(".").glob("*.html")) + sorted(Path("blog").glob("*.html"))
+    count = 0
+    for p in pages:
+        html = p.read_text(encoding="utf-8")
+        new = add_ahrefs(html)
+        if new != html:
+            p.write_text(new, encoding="utf-8")
+            count += 1
+    if count:
+        print(f"Ahrefs: dipasang di {count} halaman.")
 
 
 def enhance(html, slug, title, desc):
@@ -116,6 +141,9 @@ def enhance(html, slug, title, desc):
         block = ('<script type="application/ld+json">\n'
                  + json.dumps(crumb, ensure_ascii=False, indent=2) + "\n</script>\n")
         html = html.replace("</head>", block + "</head>", 1)
+
+    # 6) pasang Ahrefs Web Analytics
+    html = add_ahrefs(html)
 
     return html
 
@@ -244,7 +272,9 @@ def maintain_sitemap():
             sm = sm.replace(block, "", 1)
 
     adds = ""
-    for f in sorted(Path(".").glob("jasa-*.html")):
+    for f in sorted(Path(".").glob("jasa-*.html")) + [Path("layanan.html")]:
+        if not f.exists():
+            continue
         loc = f"{SITE}/{f.name}"
         if loc not in present:
             print(f"Sitemap: menambah {loc}")
@@ -298,6 +328,7 @@ def main():
         published = True
         break
 
+    install_ahrefs_everywhere()
     maintain_sitemap()
     check_links()
 
