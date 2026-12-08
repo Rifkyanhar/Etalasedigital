@@ -251,9 +251,13 @@
   .svc-label{font-size:10px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);}
   .svc-price{font-size:19px; font-weight:800; letter-spacing:-.02em; margin-top:2px;}
   .svc-note{font-size:12px; color:var(--muted); margin-top:3px; line-height:1.5;}
-  .svc-go{flex:none; width:44px; height:44px; border-radius:50%; border:0; background:var(--navy); color:#fff; display:grid; place-items:center; cursor:pointer; transition:background .2s, transform .2s;}
-  .svc-go svg{stroke-width:2.4;}
-  .svc-go:hover{background:var(--orange-btn); transform:translateX(2px);}
+  .svc-foot{flex-direction:column; align-items:stretch;}
+  .svc-go{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:48px; border-radius:999px; border:0; background:var(--navy); color:#fff; font-family:inherit; font-size:14.5px; font-weight:700; cursor:pointer; transition:background .2s;}
+  .svc-go svg{stroke-width:2.4; transition:transform .2s;}
+  .svc-go:hover{background:var(--orange-btn);}
+  .svc-go:hover svg{transform:translateX(3px);}
+  .svc.best .svc-go{background:var(--orange-btn);}
+  .svc.best .svc-go:hover{background:#B83F0D;}
   .custom-strip{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-top:20px; max-width:900px; background:#F1EEE7; border:1px solid var(--line); border-radius:18px; padding:18px 20px;}
   .custom-strip b{display:block; font-size:15px;}
   .custom-strip small{color:var(--muted); font-size:13px;}
@@ -525,7 +529,7 @@
         <span class="eyebrow">Paket &amp; harga</span>
         <h2 class="title">Pilih paket sesuai ukuran resto Anda.</h2>
       </div>
-      <p class="lead">Harga jelas di depan, sudah termasuk domain dan maintenance. Ketuk paket untuk melihat rincian fitur lengkap.</p>
+      <p class="lead">Harga jelas di depan, sudah termasuk domain dan maintenance. Ketuk "Lihat semua fitur" untuk rincian lengkap tiap paket.</p>
     </div>
     <div class="svc-grid">
       <article class="svc" data-open="qrresto">
@@ -541,7 +545,7 @@
         </ul>
         <div class="svc-foot">
           <div><div class="svc-label">Investasi</div><div class="svc-price">Rp1,499 juta</div><div class="svc-note">Termasuk bonus domain .com/.id &amp; maintenance 1 tahun.</div></div>
-          <button class="svc-go" type="button" aria-label="Lihat rincian paket Fitur Khusus"><svg class="ico i" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
+          <button class="svc-go" type="button">Lihat semua fitur &amp; harga <svg class="ico i" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
         </div>
       </article>
       <article class="svc best" data-open="qrresto">
@@ -557,7 +561,7 @@
         </ul>
         <div class="svc-foot">
           <div><div class="svc-label">Investasi</div><div class="svc-price">Rp6,749 juta</div><div class="svc-note">Termasuk bonus domain .com/.id &amp; maintenance 1 tahun.</div></div>
-          <button class="svc-go" type="button" aria-label="Lihat rincian paket Fitur Komplit"><svg class="ico i" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
+          <button class="svc-go" type="button">Lihat semua fitur &amp; harga <svg class="ico i" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
         </div>
       </article>
     </div>
