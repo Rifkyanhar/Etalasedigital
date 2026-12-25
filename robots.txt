@@ -5,4 +5,4 @@ Disallow: /scripts/
 Disallow: /schema.sql
 Disallow: /order-form-example.html
 
-Sitemap: https://nafatech.web.id/sitemap.xml
+Sitemap: https://nafatech.id/sitemap.xml

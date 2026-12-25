@@ -8,7 +8,7 @@ let LANDING_PAGES = [];
 let SERVICE_TIERS = []; // semua tier, difilter per service saat dipakai
 
 // >>> Sesuaikan kalau alamat website utama Anda berubah <<<
-const SITE_BASE_URL = "https://nafatech.web.id";
+const SITE_BASE_URL = "https://nafatech.id";
 const FEEDBACK_MIN_HOURS = 72; // jam tunggu sebelum tombol "Kirim Link Feedback" aktif
 
 // ---------- helpers ----------

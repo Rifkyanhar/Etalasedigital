@@ -1,12 +1,12 @@
 /*!
  * NAFA Tech — Meta Pixel (Facebook + Instagram)
- * Satu file untuk seluruh situs nafatech.web.id. Instagram TIDAK punya pixel
+ * Satu file untuk seluruh situs nafatech.id. Instagram TIDAK punya pixel
  * terpisah: satu Meta Pixel dipakai untuk iklan Facebook dan Instagram.
  *
  * CARA PAKAI
  * 1. Buat Pixel di Meta Events Manager, salin ID-nya (angka), tempel di PIXEL_ID di bawah.
  * 2. Pasang SATU baris ini sebelum </head> di setiap halaman:
- *      <script src="https://nafatech.web.id/assets/meta-pixel.js" defer></script>
+ *      <script src="https://nafatech.id/assets/meta-pixel.js" defer></script>
  * 3. Selama PIXEL_ID masih berisi teks "GANTI_...", skrip ini tidak melakukan apa pun.
  *
  * YANG DILACAK OTOMATIS (layanan baru ikut terlacak tanpa edit tambahan)

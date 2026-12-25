@@ -5,7 +5,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-SITE = "https://nafatech.web.id"
+SITE = "https://nafatech.id"
 LOGO = f"{SITE}/image/logo-nafatech.jpeg"
 FONT_HREF = ("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700"
              "&family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap")

@@ -1,7 +1,7 @@
 /*!
  * NAFA Tech — Google Analytics 4 (satu file untuk seluruh halaman)
  * Pasang SATU baris ini sebelum </head>:
- *   <script src="https://nafatech.web.id/assets/ga4.js" defer></script>
+ *   <script src="https://nafatech.id/assets/ga4.js" defer></script>
  *
  * - Bila halaman sudah memuat tag GA4 sendiri (mis. index.html), pemuatan dasar dilewati
  *   supaya kunjungan tidak terhitung ganda; pelacakan klik di bawah tetap jalan.
