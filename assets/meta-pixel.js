@@ -30,7 +30,7 @@
   if (!/^\d{8,20}$/.test(PIXEL_ID)) return;                                   // belum diisi
   // Hanya di domain asli, plus form order di repo CRM (rifkyanhar.github.io/NAFATECH-CRM/).
   // Situs demo lain di github.io sengaja TIDAK ikut terlacak.
-  var onSite = /(^|\.)nafatech\.web\.id$/.test(location.hostname);
+  var onSite = /(^|\.)nafatech\.id$/.test(location.hostname);
   var onCrm = location.hostname === "rifkyanhar.github.io" && location.pathname.indexOf("/NAFATECH-CRM/") === 0;
   if (!onSite && !onCrm) return;
   if (window.__nafaPixelLoaded) return;                                       // cegah pasang ganda

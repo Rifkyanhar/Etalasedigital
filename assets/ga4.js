@@ -18,7 +18,7 @@
   // Fungsi aman dipanggil dari mana pun
   window.nafaGA = window.nafaGA || function () {};
 
-  if (!/(^|\.)nafatech\.web\.id$/.test(location.hostname)) return;   // abaikan localhost / pratinjau
+  if (!/(^|\.)nafatech\.id$/.test(location.hostname)) return;   // abaikan localhost / pratinjau
   if (window.__nafaGA4) return;
   window.__nafaGA4 = true;
 

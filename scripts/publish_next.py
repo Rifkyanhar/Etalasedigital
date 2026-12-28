@@ -199,9 +199,9 @@ def publish(src, slug, dest):
 '''
     sm_path = Path("sitemap.xml")
     sm = sm_path.read_text(encoding="utf-8")
-    sm = re.sub(r"(<loc>https://nafatech\.web\.id/blog/</loc>\s*<lastmod>)[^<]*",
+    sm = re.sub(r"(<loc>https://nafatech\.id/blog/</loc>\s*<lastmod>)[^<]*",
                 rf"\g<1>{iso}", sm, count=1)
-    sm = re.sub(r"(<loc>https://nafatech\.web\.id/blog/</loc>.*?</url>\n)",
+    sm = re.sub(r"(<loc>https://nafatech\.id/blog/</loc>.*?</url>\n)",
                 lambda m: m.group(1) + "\n" + entry, sm, count=1, flags=re.S)
     sm_path.write_text(sm, encoding="utf-8")
 
